@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Interactiva de Autorregulación Académica | IA y Ciencia de Datos</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos base y utilidades suaves */
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        /* Sangría francesa para referencias APA */
+        .apa-ref {
+            padding-left: 2rem;
+            text-indent: -2rem;
+        }
+        /* Transición suave para paneles */
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Ocultar scrollbar en menú horizontal móvil si es necesario */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+    <!-- Barra de navegación fija superior -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-slate-900/95 backdrop-blur-md text-white border-b border-slate-800 shadow-lg">
+        <!-- Indicador de progreso de lectura -->
+        <div class="w-full h-1 bg-slate-800">
+            <div id="reading-progress" class="h-full bg-gradient-to-r from-indigo-500 via-sky-400 to-emerald-400 transition-all duration-150" style="width: 0%;"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo / Título corto -->
+                <a href="#inicio" class="flex items-center gap-2.5 group focus:outline-none">
+                    <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-indigo-500 to-emerald-500 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                        </svg>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="font-bold text-sm sm:text-base tracking-tight block">Autorregulación Académica</span>
+                        <span class="text-[11px] text-slate-400 font-medium hidden sm:block">Ing. en IA y Ciencia de Datos</span>
+                    </div>
+                </a>
+
+                <!-- Navegación Desktop -->
+                <nav class="hidden lg:flex items-center gap-1" aria-label="Navegación principal">
+                    <a href="#inicio" class="nav-link px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition-colors" data-section="inicio">1. Inicio</a>
+                    <a href="#fase1" class="nav-link px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition-colors" data-section="fase1">2. Fase 1</a>
+                    <a href="#fase2" class="nav-link px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition-colors" data-section="fase2">3. Fase 2</a>
+                    <a href="#fase3" class="nav-link px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition-colors" data-section="fase3">4. Fase 3</a>
+                    <a href="#uso-ia" class="nav-link px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition-colors" data-section="uso-ia">5. Uso de IA</a>
+                    <a href="#quiz" class="nav-link px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition-colors" data-section="quiz">6. Quiz</a>
+                    <a href="#referencias" class="nav-link px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition-colors" data-section="referencias">7. Referencias</a>
+                </nav>
+
+                <!-- Botón Menú Móvil -->
+                <button id="mobile-menu-btn" type="button" class="lg:hidden p-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" aria-label="Abrir menú">
+                    <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                    <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú colapsable Móvil -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-slate-900 border-t border-slate-800 px-4 pt-2 pb-4 space-y-1 shadow-xl">
+            <a href="#inicio" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800">1. Inicio e Introducción</a>
+            <a href="#fase1" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800">2. Fase 1 · Planificación</a>
+            <a href="#fase2" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800">3. Fase 2 · Ejecución y Monitoreo</a>
+            <a href="#fase3" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800">4. Fase 3 · Autoevaluación y Ajuste</a>
+            <a href="#uso-ia" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800">5. Uso Crítico y Responsable de la IA</a>
+            <a href="#quiz" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800">6. Verificación de Conocimientos (Quiz)</a>
+            <a href="#referencias" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800">7. Referencias Bibliográficas</a>
+        </div>
+    </header>
+
+    <!-- Contenedor Principal -->
+    <main class="pt-20 pb-20">
+
+        <!-- ========================================================= -->
+        <!-- SECCIÓN 1: INICIO E INTRODUCCIÓN                          -->
+        <!-- ========================================================= -->
+        <section id="inicio" class="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+            <!-- Hero Header -->
+            <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 rounded-3xl p-8 sm:p-12 text-white shadow-xl relative overflow-hidden">
+                <!-- Decoración sutil -->
+                <div class="absolute -top-24 -right-24 w-72 h-72 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="relative z-10">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-cyan-500/20 text-cyan-200 border border-cyan-400/30 mb-5">
+                        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                        Recurso Interactivo de Aprendizaje Autónomo
+                    </span>
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight mb-4">
+                        Guía Interactiva de Autorregulación Académica
+                    </h1>
+                    <p class="text-base sm:text-lg text-slate-300 max-w-3xl leading-relaxed mb-6">
+                        Aprendizaje autónomo y técnicas de estudio en <strong class="text-white font-semibold">Ingeniería en Inteligencia Artificial y Ciencia de Datos</strong>.
+                    </p>
+
+                    <!-- Tarjeta destacada: Datos del Autor -->
+                    <div class="inline-flex flex-wrap items-center gap-x-6 gap-y-3 bg-slate-950/60 backdrop-blur-md border border-cyan-400/25 rounded-2xl px-5 py-3.5 mb-7">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-cyan-400 to-indigo-500 flex items-center justify-center text-slate-950 font-extrabold text-sm shadow-md">
+                                JP
+                            </div>
+                            <div>
+                                <span class="text-[11px] uppercase tracking-wider text-cyan-300 font-semibold block">Estudiante</span>
+                                <span class="text-sm sm:text-base font-bold text-white">Jean Pierre Calvache Muñoz</span>
+                            </div>
+                        </div>
+                        <div class="hidden sm:block h-8 w-px bg-white/15"></div>
+                        <div>
+                            <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold block">Programa</span>
+                            <span class="text-xs sm:text-sm font-medium text-slate-200">Ingeniería en IA y Ciencia de Datos (Modalidad Virtual)</span>
+                        </div>
+                        <div class="hidden sm:block h-8 w-px bg-white/15"></div>
+                        <div>
+                            <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold block">Curso</span>
+                            <span class="text-xs sm:text-sm font-medium text-cyan-200">Aprendizaje Autónomo</span>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta destacada: Pregunta Orientadora -->
+                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-6">
+                        <div class="flex items-start gap-3.5">
+                            <div class="p-2.5 rounded-xl bg-emerald-500/20 text-emerald-300 shrink-0 mt-0.5">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h2 class="text-xs font-bold uppercase tracking-wider text-emerald-300 mb-1.5">Pregunta Orientadora</h2>
+                                <p class="text-base sm:text-lg font-medium text-white italic leading-relaxed">
+                                    «¿Cómo podemos integrar las técnicas de estudio y las estrategias de autorregulación académica para fortalecer nuestro aprendizaje autónomo en contextos mediados por tecnologías digitales?»
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Respuesta Integradora (Semana 1 + Semana 2) -->
+            <div class="mt-8 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-xl font-bold text-slate-900">Respuesta Integradora: Autonomía y Filtro Epistemológico</h2>
+                </div>
+                <p class="text-slate-600 leading-relaxed mb-4">
+                    El aprendizaje autónomo no consiste en la ausencia de guía, sino en la <strong class="text-slate-900">gestión activa y consciente del propio proceso cognitivo</strong> y de los recursos digitales disponibles. En entornos virtuales saturados de información, el estudiante debe decidir qué fuentes consultar, cómo organizarlas y de qué manera validar su comprensión.
+                </p>
+                <p class="text-slate-600 leading-relaxed">
+                    Para lograrlo, esta guía articula el <strong class="text-indigo-700">modelo cíclico de autorregulación de Zimmerman</strong> (planificación, ejecución y autorreflexión) con la <strong class="text-emerald-700">lectura crítica entendida como un filtro epistemológico</strong>. Mientras la autorregulación estructura el tiempo, las metas SMART y el monitoreo, la lectura crítica —apoyada en la toma de apuntes, la paráfrasis y el resumen analítico— protege la integridad intelectual, permite distinguir hechos de opiniones y transforma la información digital en conocimiento riguroso para la Ingeniería en IA y Ciencia de Datos.
+                </p>
+            </div>
+
+            <!-- Diagrama Interactivo del Ciclo de Autorregulación de Zimmerman -->
+            <div class="mt-8 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Modelo Cíclico de Zimmerman</span>
+                        <h3 class="text-xl font-bold text-slate-900">Explora las 3 Fases de la Autorregulación</h3>
+                    </div>
+                    <span class="text-xs text-slate-500 bg-slate-100 px-3 py-1.5 rounded-full self-start sm:self-auto">Haz clic en cada fase para explorar</span>
+                </div>
+
+                <!-- 3 Botones / Tarjetas clicables -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                    <button type="button" onclick="selectCyclePhase(1)" id="cycle-btn-1" class="cycle-btn text-left p-5 rounded-2xl border-2 border-indigo-600 bg-indigo-50/70 transition-all hover:shadow-md focus:outline-none">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="w-8 h-8 rounded-lg bg-indigo-600 text-white font-bold text-sm flex items-center justify-center">1</span>
+                            <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-base">Planificación</h4>
+                        <p class="text-xs text-slate-600 mt-1">Diagnóstico, metas SMART y gestión del tiempo.</p>
+                    </button>
+
+                    <button type="button" onclick="selectCyclePhase(2)" id="cycle-btn-2" class="cycle-btn text-left p-5 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-300 transition-all hover:shadow-md focus:outline-none">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="w-8 h-8 rounded-lg bg-slate-200 text-slate-700 font-bold text-sm flex items-center justify-center">2</span>
+                            <svg class="w-5 h-5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-base">Ejecución y Monitoreo</h4>
+                        <p class="text-xs text-slate-600 mt-1">Lectura crítica, Cornell, paráfrasis y control.</p>
+                    </button>
+
+                    <button type="button" onclick="selectCyclePhase(3)" id="cycle-btn-3" class="cycle-btn text-left p-5 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-300 transition-all hover:shadow-md focus:outline-none">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="w-8 h-8 rounded-lg bg-slate-200 text-slate-700 font-bold text-sm flex items-center justify-center">3</span>
+                            <svg class="w-5 h-5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-base">Autoevaluación y Ajuste</h4>
+                        <p class="text-xs text-slate-600 mt-1">Reflexión crítica y mejora del siguiente ciclo.</p>
+                    </button>
+                </div>
+
+                <!-- Panel dinámico de explicación -->
+                <div id="cycle-detail" class="bg-slate-50 rounded-xl border border-slate-200 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 fade-in">
+                    <div>
+                        <h4 id="cycle-detail-title" class="font-bold text-indigo-900 text-base mb-1">Fase 1: Planificación Estratégica</h4>
+                        <p id="cycle-detail-desc" class="text-sm text-slate-600 leading-relaxed">
+                            Antes de iniciar el estudio, se realiza un diagnóstico metacognitivo de fortalezas y dificultades, se formulan objetivos SMART verificables y se diseña un esquema de gestión del tiempo con herramientas digitales pertinentes.
+                        </p>
+                    </div>
+                    <a id="cycle-detail-link" href="#fase1" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition-colors shrink-0">
+                        Ir a esta fase
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECCIÓN 2: FASE 1 · PLANIFICACIÓN                         -->
+        <!-- ========================================================= -->
+        <section id="fase1" class="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 border-t border-slate-200">
+            <div class="mb-8">
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-indigo-100 text-indigo-700 mb-2">Sección 2</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Fase 1 · Planificación</h2>
+                <p class="text-slate-600 mt-1">Diagnóstico metacognitivo individual, objetivos SMART y estrategia de gestión del tiempo.</p>
+            </div>
+
+            <!-- Subsección A: Diagnóstico Metacognitivo Individual -->
+            <div class="mb-10">
+                <h3 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-lg bg-slate-900 text-white text-xs font-bold flex items-center justify-center">A</span>
+                    Diagnóstico Metacognitivo Individual
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Columna Fortalezas -->
+                    <div class="bg-white rounded-2xl border border-emerald-200 p-6 shadow-sm">
+                        <div class="flex items-center gap-2.5 mb-4 pb-3 border-b border-emerald-100">
+                            <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            </div>
+                            <h4 class="font-bold text-emerald-900 text-base">Fortalezas Identificadas</h4>
+                        </div>
+                        <ul class="space-y-3 text-sm text-slate-700">
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                                <span><strong class="text-slate-900">Base analítica y científica:</strong> Facilidad para abordar problemas técnicos complejos y estructuras lógicas.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                                <span><strong class="text-slate-900">Dominio digital:</strong> Manejo fluido de herramientas digitales, software y entornos virtuales de aprendizaje.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                                <span><strong class="text-slate-900">Disciplina matutina:</strong> Rutinas tempranas consolidadas con alto nivel de enfoque y trabajo profundo.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+                                <span><strong class="text-slate-900">Aprendizaje visual y aplicado:</strong> Mayor retención al transformar teoría en esquemas, flujos y casos reales.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Columna Dificultades -->
+                    <div class="bg-white rounded-2xl border border-amber-200 p-6 shadow-sm">
+                        <div class="flex items-center gap-2.5 mb-4 pb-3 border-b border-amber-100">
+                            <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                            </div>
+                            <h4 class="font-bold text-amber-900 text-base">Dificultades Identificadas</h4>
+                        </div>
+                        <ul class="space-y-3 text-sm text-slate-700">
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-5 h-5 rounded-full bg-amber-100 text-amber-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                                <span><strong class="text-slate-900">Fragmentación del tiempo:</strong> Reto de combinar el estudio virtual con la jornada laboral y compromisos paralelos.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-5 h-5 rounded-full bg-amber-100 text-amber-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                                <span><strong class="text-slate-900">Fatiga cognitiva nocturna:</strong> Menor concentración al intentar abordar textos académicos densos al final del día.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-5 h-5 rounded-full bg-amber-100 text-amber-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                                <span><strong class="text-slate-900">Profundización excesiva:</strong> Tendencia a detenerse demasiado en detalles secundarios, afectando los plazos.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-5 h-5 rounded-full bg-amber-100 text-amber-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+                                <span><strong class="text-slate-900">Síntesis y paráfrasis:</strong> Dificultad inicial para sintetizar textos extensos sin depender de citas textuales.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subsección B: 3 Objetivos SMART Interactivos -->
+            <div class="mb-10">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-lg bg-slate-900 text-white text-xs font-bold flex items-center justify-center">B</span>
+                        Objetivos SMART Interactivos
+                    </h3>
+                    <span class="text-xs text-indigo-700 bg-indigo-50 border border-indigo-100 px-3 py-1 rounded-full self-start sm:self-auto">Haz clic en las letras S · M · A · R · T para inspeccionar cada criterio</span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Objetivo 1 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block text-xs font-bold text-indigo-600 uppercase tracking-wider mb-1">Objetivo 1 · Gestión del tiempo</span>
+                            <p class="text-sm text-slate-700 leading-relaxed mb-5">
+                                Implementar un esquema de <strong>Time Blocking</strong> en Google Calendar dedicando <strong>4 bloques semanales de 60 minutos</strong> en horario matutino exclusivamente al estudio autónomo de IA y Ciencia de Datos, logrando entregar el <strong>100 % de las actividades</strong> al menos 24 horas antes del cierre durante las próximas <strong>4 semanas</strong>.
+                            </p>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-1.5 mb-3">
+                                <button type="button" onclick="showSmartDetail(1, 'S', this)" class="smart-btn-1 flex-1 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition-colors">S</button>
+                                <button type="button" onclick="showSmartDetail(1, 'M', this)" class="smart-btn-1 flex-1 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-indigo-100 transition-colors">M</button>
+                                <button type="button" onclick="showSmartDetail(1, 'A', this)" class="smart-btn-1 flex-1 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-indigo-100 transition-colors">A</button>
+                                <button type="button" onclick="showSmartDetail(1, 'R', this)" class="smart-btn-1 flex-1 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-indigo-100 transition-colors">R</button>
+                                <button type="button" onclick="showSmartDetail(1, 'T', this)" class="smart-btn-1 flex-1 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-indigo-100 transition-colors">T</button>
+                            </div>
+                            <div id="smart-box-1" class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-700 min-h-[68px]">
+                                <strong class="text-indigo-700">Específico (S):</strong> Usar Time Blocking en Google Calendar en horario matutino para estudio autónomo.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Objetivo 2 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block text-xs font-bold text-emerald-600 uppercase tracking-wider mb-1">Objetivo 2 · Lectura y organización</span>
+                            <p class="text-sm text-slate-700 leading-relaxed mb-5">
+                                Aplicar los <strong>tres niveles de lectura crítica</strong> (literal, inferencial y crítico) junto con el <strong>método Cornell</strong> en <strong>2 artículos académicos por semana</strong> relacionados con IA y Ciencia de Datos, consolidando fichas de estudio en un repositorio digital durante las próximas <strong>4 semanas</strong>.
+                            </p>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-1.5 mb-3">
+                                <button type="button" onclick="showSmartDetail(2, 'S', this)" class="smart-btn-2 flex-1 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white transition-colors">S</button>
+                                <button type="button" onclick="showSmartDetail(2, 'M', this)" class="smart-btn-2 flex-1 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-emerald-100 transition-colors">M</button>
+                                <button type="button" onclick="showSmartDetail(2, 'A', this)" class="smart-btn-2 flex-1 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-emerald-100 transition-colors">A</button>
+                                <button type="button" onclick="showSmartDetail(2, 'R', this)" class="smart-btn-2 flex-1 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-emerald-100 transition-colors">R</button>
+                                <button type="button" onclick="showSmartDetail(2, 'T', this)" class="smart-btn-2 flex-1 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-emerald-100 transition-colors">T</button>
+                            </div>
+                            <div id="smart-box-2" class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-700 min-h-[68px]">
+                                <strong class="text-emerald-700">Específico (S):</strong> Combinar los 3 niveles de lectura crítica con fichas del método Cornell.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Objetivo 3 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block text-xs font-bold text-sky-600 uppercase tracking-wider mb-1">Objetivo 3 · Escritura y paráfrasis</span>
+                            <p class="text-sm text-slate-700 leading-relaxed mb-5">
+                                Elaborar <strong>1 paráfrasis validada y 1 resumen analítico</strong> (100 a 150 palabras) por cada lectura obligatoria del curso durante las próximas <strong>3 semanas</strong>, verificando mediante una lista de chequeo propia que se mantenga el rigor técnico sin copia literal.
+                            </p>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-1.5 mb-3">
+                                <button type="button" onclick="showSmartDetail(3, 'S', this)" class="smart-btn-3 flex-1 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white transition-colors">S</button>
+                                <button type="button" onclick="showSmartDetail(3, 'M', this)" class="smart-btn-3 flex-1 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-sky-100 transition-colors">M</button>
+                                <button type="button" onclick="showSmartDetail(3, 'A', this)" class="smart-btn-3 flex-1 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-sky-100 transition-colors">A</button>
+                                <button type="button" onclick="showSmartDetail(3, 'R', this)" class="smart-btn-3 flex-1 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-sky-100 transition-colors">R</button>
+                                <button type="button" onclick="showSmartDetail(3, 'T', this)" class="smart-btn-3 flex-1 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-sky-100 transition-colors">T</button>
+                            </div>
+                            <div id="smart-box-3" class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-700 min-h-[68px]">
+                                <strong class="text-sky-700">Específico (S):</strong> Redactar una paráfrasis y un resumen analítico propios por cada lectura obligatoria.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subsección C: Estrategia de Planificación del Tiempo -->
+            <div>
+                <h3 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-lg bg-slate-900 text-white text-xs font-bold flex items-center justify-center">C</span>
+                    Estrategia de Planificación del Tiempo
+                </h3>
+
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden mb-4">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-900 text-white text-xs uppercase tracking-wider">
+                                    <th class="py-3.5 px-5 font-semibold">Día / Franja</th>
+                                    <th class="py-3.5 px-5 font-semibold">Actividad Principal</th>
+                                    <th class="py-3.5 px-5 font-semibold">Técnica y Herramientas</th>
+                                    <th class="py-3.5 px-5 font-semibold">Objetivos</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 text-sm text-slate-700">
+                                <tr class="hover:bg-indigo-50/40 transition-colors">
+                                    <td class="py-4 px-5 font-semibold text-slate-900 whitespace-nowrap">
+                                        Lunes y Miércoles
+                                        <span class="block text-xs font-normal text-indigo-600">5:30 – 6:30 a. m.</span>
+                                    </td>
+                                    <td class="py-4 px-5">Lectura crítica de artículos académicos y subrayado por niveles.</td>
+                                    <td class="py-4 px-5">Time Blocking + Pomodoro (2 ciclos 25/5) + Lector PDF con anotaciones.</td>
+                                    <td class="py-4 px-5"><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-800 whitespace-nowrap">Obj. 1 y 2</span></td>
+                                </tr>
+                                <tr class="hover:bg-indigo-50/40 transition-colors">
+                                    <td class="py-4 px-5 font-semibold text-slate-900 whitespace-nowrap">
+                                        Martes y Jueves
+                                        <span class="block text-xs font-normal text-indigo-600">5:30 – 6:30 a. m.</span>
+                                    </td>
+                                    <td class="py-4 px-5">Toma de apuntes (Cornell), redacción de paráfrasis y resumen analítico.</td>
+                                    <td class="py-4 px-5">Notion o Google Docs (plantilla Cornell) + Zotero (citas APA).</td>
+                                    <td class="py-4 px-5"><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 whitespace-nowrap">Obj. 2 y 3</span></td>
+                                </tr>
+                                <tr class="hover:bg-indigo-50/40 transition-colors">
+                                    <td class="py-4 px-5 font-semibold text-slate-900 whitespace-nowrap">
+                                        Viernes
+                                        <span class="block text-xs font-normal text-indigo-600">20 min al cierre</span>
+                                    </td>
+                                    <td class="py-4 px-5">Revisión de avances en el LMS, fechas y ajuste de pendientes.</td>
+                                    <td class="py-4 px-5">Google Calendar + Checklist de monitoreo semanal.</td>
+                                    <td class="py-4 px-5"><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-200 text-slate-800 whitespace-nowrap">Obj. 1</span></td>
+                                </tr>
+                                <tr class="hover:bg-indigo-50/40 transition-colors">
+                                    <td class="py-4 px-5 font-semibold text-slate-900 whitespace-nowrap">
+                                        Sábado
+                                        <span class="block text-xs font-normal text-indigo-600">90 min en la mañana</span>
+                                    </td>
+                                    <td class="py-4 px-5">Consolidación de entregables, diseño visual y envío anticipado (24 h antes).</td>
+                                    <td class="py-4 px-5">Herramienta digital de entrega + Plataforma LMS.</td>
+                                    <td class="py-4 px-5"><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-sky-100 text-sky-800 whitespace-nowrap">Obj. 1, 2 y 3</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Regla de protección del enfoque -->
+                <div class="bg-slate-900 text-slate-100 rounded-2xl p-5 flex items-start gap-3.5 shadow-sm">
+                    <div class="p-2 rounded-xl bg-emerald-500/20 text-emerald-400 shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                    </div>
+                    <div class="text-sm">
+                        <strong class="text-emerald-400 block mb-0.5">Regla de Protección del Enfoque</strong>
+                        Durante los bloques matutinos de 60 minutos, el celular permanece en modo <strong>«No molestar»</strong> y en el navegador solo se mantienen abiertas las pestañas estrictamente necesarias para la lectura o redacción.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECCIÓN 3: FASE 2 · EJECUCIÓN Y MONITOREO                 -->
+        <!-- ========================================================= -->
+        <section id="fase2" class="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 border-t border-slate-200">
+            <div class="mb-8">
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 mb-2">Sección 3</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Fase 2 · Ejecución y Monitoreo (Caso Práctico)</h2>
+                <p class="text-slate-600 mt-1">Aplicación articulada de lectura crítica, método Cornell, paráfrasis y resumen sobre un artículo científico de IA.</p>
+            </div>
+
+            <!-- Tarjeta del Texto Académico Seleccionado -->
+            <div class="bg-gradient-to-r from-indigo-950 to-slate-900 text-white rounded-2xl p-6 mb-8 shadow-md flex flex-col md:flex-row md:items-center justify-between gap-5">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Texto Académico Base</span>
+                    <h3 class="text-lg sm:text-xl font-bold mt-1">«El uso de la inteligencia artificial en la investigación científica»</h3>
+                    <p class="text-sm text-slate-300 mt-1">Luz Betty Díaz (2024) · <em>Revista Historia de la Educación Latinoamericana</em>, 26(43), 253–272.</p>
+                </div>
+                <a href="http://www.scielo.org.co/scielo.php?script=sci_arttext&pid=S0122-72382024000200253" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-sm transition-colors shrink-0 shadow-sm">
+                    Leer artículo en SciELO
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </a>
+            </div>
+
+            <!-- Flujo Interactivo por Pestañas / Pasos (1 -> 2 -> 3 -> 4) -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden mb-8">
+                <!-- Barra de pasos -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 border-b border-slate-200 bg-slate-50">
+                    <button type="button" onclick="switchStep(1)" id="step-tab-1" class="step-tab p-4 text-left border-b-2 border-indigo-600 bg-white transition-colors focus:outline-none">
+                        <span class="text-xs font-bold text-indigo-600 block">PASO 1</span>
+                        <span class="text-sm font-bold text-slate-900">Lectura Crítica</span>
+                    </button>
+                    <button type="button" onclick="switchStep(2)" id="step-tab-2" class="step-tab p-4 text-left border-b-2 border-transparent text-slate-500 hover:text-slate-800 hover:bg-slate-100/70 transition-colors focus:outline-none">
+                        <span class="text-xs font-bold block">PASO 2</span>
+                        <span class="text-sm font-bold">Apuntes (Cornell)</span>
+                    </button>
+                    <button type="button" onclick="switchStep(3)" id="step-tab-3" class="step-tab p-4 text-left border-b-2 border-transparent text-slate-500 hover:text-slate-800 hover:bg-slate-100/70 transition-colors focus:outline-none">
+                        <span class="text-xs font-bold block">PASO 3</span>
+                        <span class="text-sm font-bold">Paráfrasis</span>
+                    </button>
+                    <button type="button" onclick="switchStep(4)" id="step-tab-4" class="step-tab p-4 text-left border-b-2 border-transparent text-slate-500 hover:text-slate-800 hover:bg-slate-100/70 transition-colors focus:outline-none">
+                        <span class="text-xs font-bold block">PASO 4</span>
+                        <span class="text-sm font-bold">Resumen Analítico</span>
+                    </button>
+                </div>
+
+                <!-- Contenido Paso 1: Lectura Crítica -->
+                <div id="step-panel-1" class="step-panel p-6 sm:p-8 fade-in">
+                    <div class="mb-6">
+                        <h4 class="text-lg font-bold text-slate-900 mb-1">1. Lectura Crítica (Base del proceso)</h4>
+                        <p class="text-sm text-slate-600">La lectura crítica actúa como filtro inicial: permite identificar premisas, evaluar argumentos y construir una postura fundamentada antes de tomar apuntes o redactar.</p>
+                    </div>
+
+                    <!-- Selector de 3 niveles progresivos -->
+                    <div class="mb-6">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500 block mb-2.5">Selecciona el nivel de comprensión:</span>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <button type="button" onclick="selectReadingLevel('literal', this)" class="level-btn px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white transition-colors">Nivel Literal</button>
+                            <button type="button" onclick="selectReadingLevel('inferencial', this)" class="level-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-indigo-100 transition-colors">Nivel Inferencial</button>
+                            <button type="button" onclick="selectReadingLevel('critico', this)" class="level-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-indigo-100 transition-colors">Nivel Crítico</button>
+                        </div>
+                        <div id="reading-level-box" class="bg-indigo-50/60 border border-indigo-200 rounded-xl p-4 text-sm text-slate-700 leading-relaxed">
+                            <strong class="text-indigo-900 block mb-1">Nivel Literal (Intención y premisas):</strong>
+                            Identifica el objetivo de Díaz (2024) de revisar los usos y tendencias globales de la IA en la investigación científica (Procesamiento de Lenguaje Natural y datos abiertos) mediante una revisión documental cualitativa estructurada en 5 pasos.
+                        </div>
+                    </div>
+
+                    <!-- Modelo de Análisis Estructural en 4 Pasos (Semana 2) -->
+                    <div class="mb-6 bg-slate-50 border border-slate-200 rounded-xl p-4">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-700 block mb-3">Modelo de Análisis Estructural en 4 Pasos</span>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                            <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                <strong class="text-indigo-700 block mb-1">1. Intención del autor</strong>
+                                <span class="text-slate-600">Evidenciar usos, tendencias y límites éticos de la IA en la investigación científica.</span>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                <strong class="text-indigo-700 block mb-1">2. Desglose lógico</strong>
+                                <span class="text-slate-600">Conecta aplicaciones técnicas (PLN y datos abiertos) con la necesidad de regulación ética.</span>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                <strong class="text-indigo-700 block mb-1">3. Contrastación externa</strong>
+                                <span class="text-slate-600">Verificado directamente en SciELO y contrastado con referentes de ingeniería y ciencia de datos.</span>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                <strong class="text-indigo-700 block mb-1">4. Valoración crítica</strong>
+                                <span class="text-slate-600">Al ser cualitativo, requiere complementarse con <em>papers</em> técnicos y métricas de ingeniería.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Fragmento con resaltado interactivo por código de colores -->
+                    <div class="border border-slate-200 rounded-xl p-5 bg-slate-50">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Ejemplo de marcado por código de colores</span>
+                            <div class="flex flex-wrap gap-2 text-xs">
+                                <button type="button" onclick="toggleHighlight('tesis')" class="px-2.5 py-1 rounded-lg bg-amber-200 text-amber-950 font-semibold hover:ring-2 ring-amber-400 transition-all">Amarillo: Tesis central</button>
+                                <button type="button" onclick="toggleHighlight('metodologia')" class="px-2.5 py-1 rounded-lg bg-purple-200 text-purple-950 font-semibold hover:ring-2 ring-purple-400 transition-all">Morado: Metodología</button>
+                                <button type="button" onclick="toggleHighlight('tecnica')" class="px-2.5 py-1 rounded-lg bg-cyan-200 text-cyan-950 font-semibold hover:ring-2 ring-cyan-400 transition-all">Cian: Conceptos técnicos</button>
+                                <button type="button" onclick="toggleHighlight('etica')" class="px-2.5 py-1 rounded-lg bg-emerald-200 text-emerald-950 font-semibold hover:ring-2 ring-emerald-400 transition-all">Verde: Riesgos éticos</button>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate-700 leading-7 bg-white p-4 rounded-lg border border-slate-200">
+                            <span class="hl-metodologia bg-purple-200/80 px-1 rounded transition-colors">Mediante una revisión documental cualitativa en cinco fases,</span>
+                            <span class="hl-tesis bg-amber-200/80 px-1 rounded transition-colors">el artículo analiza cómo la inteligencia artificial transforma y potencia los procesos de investigación científica a nivel global.</span>
+                            Entre sus aportes destacan técnicas como el
+                            <span class="hl-tecnica bg-cyan-200/80 px-1 rounded transition-colors">Procesamiento de Lenguaje Natural (PLN) para el análisis y predicción de textos, junto con el uso de grandes volúmenes de datos abiertos regulados.</span>
+                            No obstante, se advierte que
+                            <span class="hl-etica bg-emerald-200/80 px-1 rounded transition-colors">los investigadores deben emplear estas herramientas de forma ética y responsable, considerando privacidad, propiedad intelectual e impactos sociales.</span>
+                        </p>
+                        <p class="text-xs text-slate-500 mt-2">Haz clic en los botones de colores superiores para activar o desactivar cada capa de resaltado.</p>
+                    </div>
+                </div>
+
+                <!-- Contenido Paso 2: Método Cornell -->
+                <div id="step-panel-2" class="step-panel hidden p-6 sm:p-8 fade-in">
+                    <div class="mb-6">
+                        <h4 class="text-lg font-bold text-slate-900 mb-1">2. Toma de Apuntes — Método Cornell (Organización del conocimiento)</h4>
+                        <p class="text-sm text-slate-600">
+                            Los apuntes toman las ideas filtradas durante la lectura crítica y las jerarquizan para facilitar el repaso. En el entorno digital, este proceso se apoya en <strong>anotación sobre PDF y repositorios estructurados en Notion</strong>.
+                        </p>
+                    </div>
+
+                    <!-- Plantilla Cornell visualmente fiel -->
+                    <div class="border-2 border-slate-800 rounded-xl overflow-hidden bg-white shadow-sm">
+                        <div class="bg-slate-900 text-white px-5 py-3 flex flex-wrap justify-between items-center gap-2 text-xs">
+                            <span class="font-bold uppercase tracking-wider">Ficha Cornell · Díaz (2024)</span>
+                            <span class="text-slate-300">Tema: IA en la Investigación Científica</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-300">
+                            <!-- Columna Izquierda -->
+                            <div class="p-5 bg-indigo-50/40 space-y-6">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-700 block border-b border-indigo-200 pb-1">Palabras clave / Preguntas</span>
+                                <div>
+                                    <p class="font-bold text-sm text-slate-900">Objetivo del estudio</p>
+                                    <p class="text-xs text-slate-500 mt-0.5">¿Qué busca demostrar la autora?</p>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-sm text-slate-900">Aplicaciones técnicas</p>
+                                    <p class="text-xs text-slate-500 mt-0.5">¿Qué tecnologías de IA destacan?</p>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-sm text-slate-900">Riesgos y ética</p>
+                                    <p class="text-xs text-slate-500 mt-0.5">¿Qué límites se señalan?</p>
+                                </div>
+                            </div>
+                            <!-- Columna Derecha -->
+                            <div class="md:col-span-2 p-5 space-y-6">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 block border-b border-slate-200 pb-1">Notas Principales</span>
+                                <div class="text-sm text-slate-700">
+                                    Mostrar usos actuales, tendencias globales y posibilidades de la IA en la investigación científica a través de una revisión documental cualitativa.
+                                </div>
+                                <div class="text-sm text-slate-700 space-y-1.5">
+                                    <p>• <strong>Procesamiento de Lenguaje Natural (PLN):</strong> análisis y predicción de textos científicos.</p>
+                                    <p>• <strong>Datos abiertos regulados:</strong> aprovechamiento de grandes volúmenes de información con impulso institucional.</p>
+                                </div>
+                                <div class="text-sm text-slate-700">
+                                    Privacidad, protección de datos, propiedad intelectual, usos indebidos y respeto a los sujetos de investigación.
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Fila Inferior: Síntesis -->
+                        <div class="border-t-2 border-slate-800 bg-emerald-50/70 p-5">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-800 block mb-1">Síntesis Inferior</span>
+                            <p class="text-sm font-medium text-slate-900 italic">
+                                «La IA acelera el análisis de datos y textos científicos, pero su valor depende de la regulación, la privacidad y el criterio ético del investigador.»
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contenido Paso 3: Paráfrasis -->
+                <div id="step-panel-3" class="step-panel hidden p-6 sm:p-8 fade-in">
+                    <div class="mb-6">
+                        <h4 class="text-lg font-bold text-slate-900 mb-1">3. Paráfrasis (Comprensión profunda sin plagio)</h4>
+                        <p class="text-sm text-slate-600">
+                            La lectura crítica fundamenta la paráfrasis: solo cuando se comprende realmente la idea del autor es posible reconstruirla con vocabulario y sintaxis propios manteniendo el rigor académico y la citación.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
+                            <span class="inline-block px-2.5 py-1 rounded-md text-xs font-bold bg-slate-200 text-slate-800 mb-3">Texto Original (Díaz, 2024)</span>
+                            <blockquote class="text-sm text-slate-700 italic leading-relaxed border-l-4 border-slate-400 pl-4">
+                                «Los investigadores deben aprender no solo a utilizar la inteligencia artificial, sino también a hacerlo de manera responsable y ética considerando los impactos sociales que puedan generar los resultados de sus investigaciones a través de IA.»
+                            </blockquote>
+                        </div>
+
+                        <div class="bg-emerald-50/60 border border-emerald-200 rounded-xl p-5">
+                            <span class="inline-block px-2.5 py-1 rounded-md text-xs font-bold bg-emerald-200 text-emerald-900 mb-3">Paráfrasis Validada</span>
+                            <p class="text-sm text-slate-800 leading-relaxed border-l-4 border-emerald-500 pl-4">
+                                Según Díaz (2024), dominar las herramientas técnicas de inteligencia artificial no es suficiente en el ámbito científico; quienes investigan tienen el deber de aplicar criterios éticos y evaluar las consecuencias sociales que puedan derivarse de los hallazgos obtenidos con estas tecnologías.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contenido Paso 4: Resumen Analítico -->
+                <div id="step-panel-4" class="step-panel hidden p-6 sm:p-8 fade-in">
+                    <div class="mb-6">
+                        <h4 class="text-lg font-bold text-slate-900 mb-1">4. Resumen Analítico (Síntesis global)</h4>
+                        <p class="text-sm text-slate-600">
+                            La estructura jerarquizada de los apuntes Cornell alimenta directamente el resumen analítico, integrando objetivo, aplicaciones técnicas, riesgos y conclusión en un párrafo cohesionado (~95 palabras).
+                        </p>
+                    </div>
+
+                    <div class="bg-indigo-50/50 border border-indigo-200 rounded-2xl p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-indigo-700">Resumen Analítico Final</span>
+                            <span class="text-xs font-medium text-slate-500 bg-white px-2.5 py-1 rounded-full border border-slate-200">~95 palabras</span>
+                        </div>
+                        <p class="text-sm sm:text-base text-slate-800 leading-relaxed">
+                            Mediante una revisión documental sistemática, Díaz (2024) analiza las tendencias globales del uso de la inteligencia artificial en la investigación científica. El estudio destaca aplicaciones clave como el procesamiento de lenguaje natural para el análisis de textos y el aprovechamiento de grandes volúmenes de datos abiertos regulados. Aunque la autora reconoce que la IA optimiza el trabajo científico, advierte sobre riesgos éticos vinculados a la privacidad, la propiedad intelectual y el uso indebido. Concluye que la comunidad científica debe integrar estas herramientas con responsabilidad social y rigor ético.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mecanismo de Monitoreo Interactivo -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900">Mecanismo de Monitoreo Interactivo</h3>
+                        <p class="text-sm text-slate-600">Marca cada criterio para verificar tu comprensión y el cumplimiento de tus objetivos SMART.</p>
+                    </div>
+                    <span id="checklist-counter" class="text-sm font-bold text-indigo-700 bg-indigo-50 px-3.5 py-1.5 rounded-full self-start sm:self-auto">0 / 4 completados</span>
+                </div>
+
+                <!-- Barra de progreso dinámica -->
+                <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mb-6">
+                    <div id="checklist-progress" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 transition-all duration-300" style="width: 0%;"></div>
+                </div>
+
+                <!-- Lista de verificación -->
+                <div class="space-y-3">
+                    <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors">
+                        <input type="checkbox" class="monitor-check mt-1 w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" onchange="updateChecklist()">
+                        <span class="text-sm text-slate-700"><strong class="text-slate-900">Auto-pregunta (comprensión):</strong> ¿Puedo explicar la relación entre aplicaciones técnicas (PLN/datos abiertos) y riesgos éticos sin mirar mis apuntes Cornell?</span>
+                    </label>
+                    <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors">
+                        <input type="checkbox" class="monitor-check mt-1 w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" onchange="updateChecklist()">
+                        <span class="text-sm text-slate-700"><strong class="text-slate-900">Relectura selectiva:</strong> ¿Identifiqué y revisé pasajes o conceptos metodológicos que generaron dudas?</span>
+                    </label>
+                    <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors">
+                        <input type="checkbox" class="monitor-check mt-1 w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" onchange="updateChecklist()">
+                        <span class="text-sm text-slate-700"><strong class="text-slate-900">Control de paráfrasis:</strong> ¿Verifiqué que mi paráfrasis conserva la idea original con palabras propias y cita correctamente a Díaz (2024)?</span>
+                    </label>
+                    <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors">
+                        <input type="checkbox" class="monitor-check mt-1 w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" onchange="updateChecklist()">
+                        <span class="text-sm text-slate-700"><strong class="text-slate-900">Seguimiento SMART:</strong> ¿Completé la lectura y la ficha dentro del bloque matutino de 60 minutos planificado en la Fase 1?</span>
+                    </label>
+                </div>
+
+                <!-- Mensaje de retroalimentación al completar -->
+                <div id="checklist-feedback" class="hidden mt-5 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm font-medium fade-in">
+                    ¡Excelente monitoreo! Has validado tu comprensión lectora, la integridad de tu paráfrasis y el cumplimiento de tu bloque de estudio SMART. Estás listo para la Fase 3.
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECCIÓN 4: FASE 3 · AUTOEVALUACIÓN Y AJUSTE               -->
+        <!-- ========================================================= -->
+        <section id="fase3" class="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 border-t border-slate-200">
+            <div class="mb-8">
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-100 text-amber-800 mb-2">Sección 4</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Fase 3 · Autoevaluación y Ajuste</h2>
+                <p class="text-slate-600 mt-1">Valoración crítica de resultados y ajustes concretos para retroalimentar el próximo ciclo de aprendizaje.</p>
+            </div>
+
+            <!-- Semáforo de Autorregulación -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <!-- Verde -->
+                <div class="bg-white rounded-2xl border-t-4 border-t-emerald-500 border-x border-b border-slate-200 p-6 shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Logro consolidado</span>
+                        <span class="w-3.5 h-3.5 rounded-full bg-emerald-500"></span>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-base mb-2">Lectura crítica y apuntes</h3>
+                    <p class="text-sm text-slate-600 mb-4">El método Cornell facilitó separar las aplicaciones técnicas de la IA (PLN, datos abiertos) de los riesgos éticos.</p>
+                    <div class="bg-emerald-50/70 rounded-xl p-3 text-xs text-emerald-900">
+                        <strong>Ajuste:</strong> Mantener un código estándar de 3 colores antes de pasar los apuntes a Notion.
+                    </div>
+                </div>
+
+                <!-- Amarillo -->
+                <div class="bg-white rounded-2xl border-t-4 border-t-amber-400 border-x border-b border-slate-200 p-6 shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Aspecto en mejora</span>
+                        <span class="w-3.5 h-3.5 rounded-full bg-amber-400"></span>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-base mb-2">Paráfrasis y resumen</h3>
+                    <p class="text-sm text-slate-600 mb-4">Al inicio costó sintetizar sin repetir la estructura sintáctica del texto original de Díaz (2024).</p>
+                    <div class="bg-amber-50/70 rounded-xl p-3 text-xs text-amber-900">
+                        <strong>Ajuste:</strong> Explicar cada párrafo en voz alta antes de redactar la paráfrasis definitiva.
+                    </div>
+                </div>
+
+                <!-- Naranja -->
+                <div class="bg-white rounded-2xl border-t-4 border-t-orange-500 border-x border-b border-slate-200 p-6 shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-800">Dificultad a ajustar</span>
+                        <span class="w-3.5 h-3.5 rounded-full bg-orange-500"></span>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-base mb-2">Gestión del tiempo</h3>
+                    <p class="text-sm text-slate-600 mb-4">En días de alta carga laboral resultó difícil proteger los 60 minutos completos si se posponía el estudio para la noche.</p>
+                    <div class="bg-orange-50/70 rounded-xl p-3 text-xs text-orange-900">
+                        <strong>Ajuste:</strong> Respetar estrictamente el bloque matutino (5:30 a. m.) con el celular en modo «No molestar».
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bitácora de Reflexión Personal (localStorage) -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+                <div class="flex items-center gap-2.5 mb-2">
+                    <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                    <h3 class="text-lg font-bold text-slate-900">Bitácora de Reflexión Personal</h3>
+                </div>
+                <p class="text-sm text-slate-600 mb-4">Registra una nota de cierre o lección aprendida para tu siguiente semana de estudio (se guarda localmente en tu navegador).</p>
+                <textarea id="reflection-input" rows="3" class="w-full rounded-xl border border-slate-300 p-3.5 text-sm text-slate-800 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all" placeholder="Escribe aquí tu reflexión o compromiso de mejora..."></textarea>
+                <div class="flex flex-wrap items-center justify-between gap-3 mt-3">
+                    <span id="reflection-status" class="text-xs font-medium text-emerald-700 opacity-0 transition-opacity">Nota guardada en tu navegador.</span>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="clearReflection()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-colors">Limpiar</button>
+                        <button type="button" onclick="saveReflection()" class="px-5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition-colors">Guardar reflexión</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECCIÓN 5: USO CRÍTICO Y RESPONSABLE DE LA IA             -->
+        <!-- ========================================================= -->
+        <section id="uso-ia" class="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 border-t border-slate-200">
+            <div class="mb-8">
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-slate-200 text-slate-800 mb-2">Sección 5</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Uso crítico y responsable de la inteligencia artificial</h2>
+            </div>
+
+            <!-- Cita destacada -->
+            <div class="bg-indigo-950 text-white rounded-2xl p-6 mb-8 shadow-md border-l-4 border-emerald-400">
+                <p class="text-base sm:text-lg font-medium italic leading-relaxed">
+                    «La inteligencia artificial es un recurso de apoyo al aprendizaje y no un sustituto de los procesos de comprensión, análisis y reflexión.»
+                </p>
+            </div>
+
+            <!-- Tarjetas / Tabla de transparencia -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 block mb-1">1. Herramienta utilizada</span>
+                    <p class="text-sm text-slate-700 font-medium">Gemini (Google)</p>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 block mb-1">2. Aportes generados por la IA</span>
+                    <p class="text-sm text-slate-700 leading-relaxed">Propuesta de arquitectura en bloques, borrador inicial de objetivos SMART, sugerencia del artículo de Díaz (2024) en SciELO, ejemplo de tabla Cornell y maquetación interactiva.</p>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm md:col-span-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 block mb-2">3. Prompts (instrucciones) empleados</span>
+                    <ol class="list-decimal list-inside space-y-1.5 text-sm text-slate-700">
+                        <li>Solicitud de revisión de la guía del curso y borrador de estructura más objetivos SMART.</li>
+                        <li>Solicitud de 3 artículos académicos confiables en acceso abierto sobre Inteligencia Artificial y Ciencia de Datos.</li>
+                        <li>Personalización individual de la Fase 1 según rutina matutina y contexto profesional.</li>
+                        <li>Maquetación de la guía interactiva web con navegación, monitoreo y quiz de verificación.</li>
+                    </ol>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 block mb-2">4. Evaluación y contrastación con fuentes</span>
+                    <p class="text-sm text-slate-700 leading-relaxed">
+                        Se contrastó la coherencia conceptual con el modelo cíclico de Zimmerman, los contenidos de las semanas 1 y 2 del curso (lectura crítica por niveles y análisis estructural) y la lectura directa del artículo original de Díaz (2024) en SciELO.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 block mb-2">5. Modificaciones realizadas y justificación</span>
+                    <ul class="list-disc list-inside space-y-1.5 text-sm text-slate-700">
+                        <li>Se ajustó el enfoque inicial grupal a un caso individual realista adaptado a jornadas laborales y bloques matutinos de 60 minutos.</li>
+                        <li>Se sustituyeron ejemplos previos de termodinámica (entalpía/entropía) por evidencias reales de Ingeniería en IA y Ciencia de Datos.</li>
+                        <li>Se verificó la referencia APA 7.ª edición y la fidelidad conceptual de la paráfrasis frente al texto fuente.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECCIÓN 6: VERIFICACIÓN DE CONOCIMIENTOS (QUIZ)           -->
+        <!-- ========================================================= -->
+        <section id="quiz" class="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 border-t border-slate-200">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                <div>
+                    <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-indigo-100 text-indigo-700 mb-2">Sección 6</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Verificación de Conocimientos</h2>
+                    <p class="text-slate-600 mt-1">Responde las 4 preguntas para comprobar tu dominio del ciclo de autorregulación y la lectura crítica.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span id="quiz-score-badge" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-sm font-bold">Puntaje: 0 / 4</span>
+                    <button type="button" onclick="resetQuiz()" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold transition-colors">Reiniciar</button>
+                </div>
+            </div>
+
+            <div id="quiz-container" class="space-y-6">
+                <!-- Generado dinámicamente por JavaScript -->
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECCIÓN 7: REFERENCIAS BIBLIOGRÁFICAS (APA 7.ª ED.)       -->
+        <!-- ========================================================= -->
+        <section id="referencias" class="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 border-t border-slate-200">
+            <div class="mb-6">
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-slate-200 text-slate-800 mb-2">Sección 7</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Referencias Bibliográficas (APA 7.ª edición)</h2>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4 text-sm text-slate-700 leading-relaxed">
+                <p class="apa-ref">
+                    Díaz, L. B. (2024). El uso de la inteligencia artificial en la investigación científica. <em>Revista Historia de la Educación Latinoamericana</em>, <em>26</em>(43), 253–272. <a href="https://doi.org/10.19053/uptc.01227238.18014" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline break-all">https://doi.org/10.19053/uptc.01227238.18014</a>
+                </p>
+                <p class="apa-ref">
+                    Material de estudio del curso Aprendizaje Autónomo (Semanas 1 y 2). <em>Introducción al aprendizaje autónomo, modelo cíclico de la autorregulación y lectura crítica</em>. Programa de Ingeniería en Inteligencia Artificial y Ciencia de Datos.
+                </p>
+                <p class="apa-ref">
+                    Zimmerman, B. J. (2000). Attaining self-regulation: A social cognitive perspective. En M. Boekaerts, P. R. Pintrich, &amp; M. Zeidner (Eds.), <em>Handbook of self-regulation</em> (pp. 13–39). Academic Press. <a href="https://doi.org/10.1016/B978-012109890-2/50031-7" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline break-all">https://doi.org/10.1016/B978-012109890-2/50031-7</a>
+                </p>
+                <p class="apa-ref">
+                    Zimmerman, B. J. (2002). Becoming a self-regulated learner: An overview. <em>Theory Into Practice</em>, <em>41</em>(2), 64–70. <a href="https://doi.org/10.1207/s15430421tip4102_2" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline break-all">https://doi.org/10.1207/s15430421tip4102_2</a>
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="bg-slate-900 text-slate-400 py-8 border-t border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <div class="text-center sm:text-left">
+                <p class="text-slate-200 font-semibold">Jean Pierre Calvache Muñoz</p>
+                <p class="mt-0.5">Guía Interactiva de Autorregulación Académica · Ingeniería en IA y Ciencia de Datos (Modalidad Virtual) · Curso: Aprendizaje Autónomo</p>
+            </div>
+            <a href="#inicio" class="text-cyan-400 hover:text-cyan-300 font-semibold transition-colors shrink-0">Volver arriba ↑</a>
+        </div>
+    </footer>
+
+    <!-- Lógica Interactiva en JavaScript -->
+    <script>
+        /* =============================================================
+           1. NAVEGACIÓN MÓVIL Y PROGRESO DE LECTURA
+           ============================================================= */
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconOpen = document.getElementById('menu-icon-open');
+        const iconClose = document.getElementById('menu-icon-close');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            iconOpen.classList.toggle('hidden', !isHidden);
+            iconClose.classList.toggle('hidden', isHidden);
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                iconOpen.classList.remove('hidden');
+                iconClose.classList.add('hidden');
+            });
+        });
+
+        // Barra de progreso de lectura
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? Math.min(100, Math.round((scrollTop / docHeight) * 100)) : 0;
+            document.getElementById('reading-progress').style.width = progress + '%';
+        });
+
+        // Resaltado de sección activa en la barra de navegación
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    navLinks.forEach(link => {
+                        const isActive = link.getAttribute('data-section') === entry.target.id;
+                        link.classList.toggle('bg-indigo-600', isActive);
+                        link.classList.toggle('text-white', isActive);
+                        link.classList.toggle('text-slate-300', !isActive);
+                    });
+                }
+            });
+        }, { rootMargin: '-25% 0px -65% 0px' });
+
+        sections.forEach(sec => observer.observe(sec));
+
+        /* =============================================================
+           2. DIAGRAMA INTERACTIVO DEL CICLO DE ZIMMERMAN
+           ============================================================= */
+        const cycleData = {
+            1: {
+                title: 'Fase 1: Planificación Estratégica',
+                desc: 'Antes de iniciar el estudio, se realiza un diagnóstico metacognitivo de fortalezas y dificultades, se formulan objetivos SMART verificables y se diseña un esquema de gestión del tiempo con herramientas digitales pertinentes.',
+                link: '#fase1'
+            },
+            2: {
+                title: 'Fase 2: Ejecución y Monitoreo',
+                desc: 'Durante el estudio, se aplican articuladamente la lectura crítica (niveles literal, inferencial y crítico), la toma de apuntes Cornell, la paráfrasis y el resumen, acompañados de auto-preguntas y control del tiempo en tiempo real.',
+                link: '#fase2'
+            },
+            3: {
+                title: 'Fase 3: Autoevaluación y Ajuste',
+                desc: 'Al finalizar, se comparan los resultados obtenidos con las metas planificadas, se identifican logros y obstáculos mediante el semáforo de autorregulación y se definen ajustes concretos que alimentan el siguiente ciclo.',
+                link: '#fase3'
+            }
+        };
+
+        function selectCyclePhase(phase) {
+            for (let i = 1; i <= 3; i++) {
+                const btn = document.getElementById(`cycle-btn-${i}`);
+                const badge = btn.querySelector('span');
+                const icon = btn.querySelector('svg');
+                if (i === phase) {
+                    btn.className = 'cycle-btn text-left p-5 rounded-2xl border-2 border-indigo-600 bg-indigo-50/70 transition-all hover:shadow-md focus:outline-none';
+                    badge.className = 'w-8 h-8 rounded-lg bg-indigo-600 text-white font-bold text-sm flex items-center justify-center';
+                    icon.classList.replace('text-slate-500', 'text-indigo-600');
+                } else {
+                    btn.className = 'cycle-btn text-left p-5 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-300 transition-all hover:shadow-md focus:outline-none';
+                    badge.className = 'w-8 h-8 rounded-lg bg-slate-200 text-slate-700 font-bold text-sm flex items-center justify-center';
+                    icon.classList.replace('text-indigo-600', 'text-slate-500');
+                }
+            }
+            const data = cycleData[phase];
+            document.getElementById('cycle-detail-title').textContent = data.title;
+            document.getElementById('cycle-detail-desc').textContent = data.desc;
+            document.getElementById('cycle-detail-link').setAttribute('href', data.link);
+        }
+
+        /* =============================================================
+           3. OBJETIVOS SMART INTERACTIVOS
+           ============================================================= */
+        const smartDetails = {
+            1: {
+                color: 'indigo',
+                S: '<strong>Específico (S):</strong> Usar Time Blocking en Google Calendar en horario matutino para estudio autónomo.',
+                M: '<strong>Medible (M):</strong> 4 bloques de 60 minutos por semana y 100 % de entregas 24 horas antes del cierre.',
+                A: '<strong>Alcanzable (A):</strong> Viable al aprovechar el pico de energía matutino antes de la jornada laboral.',
+                R: '<strong>Relevante (R):</strong> Ataca directamente la fragmentación del tiempo y la fatiga cognitiva nocturna.',
+                T: '<strong>Tiempo definido (T):</strong> Plazo de ejecución y seguimiento durante las próximas 4 semanas.'
+            },
+            2: {
+                color: 'emerald',
+                S: '<strong>Específico (S):</strong> Combinar los 3 niveles de lectura crítica con fichas del método Cornell.',
+                M: '<strong>Medible (M):</strong> 2 artículos académicos y 2 fichas consolidadas en repositorio digital por semana.',
+                A: '<strong>Alcanzable (A):</strong> Ajustado a la carga académica semanal del curso virtual.',
+                R: '<strong>Relevante (R):</strong> Evita la profundización excesiva en detalles secundarios y organiza el conocimiento.',
+                T: '<strong>Tiempo definido (T):</strong> Sostenido durante las próximas 4 semanas.'
+            },
+            3: {
+                color: 'sky',
+                S: '<strong>Específico (S):</strong> Redactar una paráfrasis y un resumen analítico propios por cada lectura obligatoria.',
+                M: '<strong>Medible (M):</strong> 1 paráfrasis validada + 1 resumen de 100 a 150 palabras verificados con checklist.',
+                A: '<strong>Alcanzable (A):</strong> Integrable al cierre de cada sesión matutina de apuntes.',
+                R: '<strong>Relevante (R):</strong> Fortalece la síntesis propia y elimina la dependencia de citas textuales.',
+                T: '<strong>Tiempo definido (T):</strong> Evaluado durante las próximas 3 semanas.'
+            }
+        };
+
+        function showSmartDetail(objNum, letter, clickedBtn) {
+            const config = smartDetails[objNum];
+            const colorMap = {
+                indigo: { active: 'bg-indigo-600 text-white', inactive: 'bg-slate-100 text-slate-700 hover:bg-indigo-100', text: 'text-indigo-700' },
+                emerald: { active: 'bg-emerald-600 text-white', inactive: 'bg-slate-100 text-slate-700 hover:bg-emerald-100', text: 'text-emerald-700' },
+                sky: { active: 'bg-sky-600 text-white', inactive: 'bg-slate-100 text-slate-700 hover:bg-sky-100', text: 'text-sky-700' }
+            };
+            const palette = colorMap[config.color];
+
+            document.querySelectorAll(`.smart-btn-${objNum}`).forEach(btn => {
+                btn.className = `smart-btn-${objNum} flex-1 py-1.5 rounded-lg text-xs font-bold transition-colors ${palette.inactive}`;
+            });
+            clickedBtn.className = `smart-btn-${objNum} flex-1 py-1.5 rounded-lg text-xs font-bold transition-colors ${palette.active}`;
+
+            const box = document.getElementById(`smart-box-${objNum}`);
+            box.innerHTML = `<span class="${palette.text}">${config[letter]}</span>`;
+        }
+
+        /* =============================================================
+           4. FASE 2: PESTAÑAS, NIVELES DE LECTURA Y RESALTADO
+           ============================================================= */
+        function switchStep(stepNum) {
+            for (let i = 1; i <= 4; i++) {
+                const tab = document.getElementById(`step-tab-${i}`);
+                const panel = document.getElementById(`step-panel-${i}`);
+                if (i === stepNum) {
+                    tab.className = 'step-tab p-4 text-left border-b-2 border-indigo-600 bg-white transition-colors focus:outline-none';
+                    tab.querySelector('span:first-child').className = 'text-xs font-bold text-indigo-600 block';
+                    tab.querySelector('span:last-child').className = 'text-sm font-bold text-slate-900';
+                    panel.classList.remove('hidden');
+                } else {
+                    tab.className = 'step-tab p-4 text-left border-b-2 border-transparent text-slate-500 hover:text-slate-800 hover:bg-slate-100/70 transition-colors focus:outline-none';
+                    tab.querySelector('span:first-child').className = 'text-xs font-bold block';
+                    tab.querySelector('span:last-child').className = 'text-sm font-bold';
+                    panel.classList.add('hidden');
+                }
+            }
+        }
+
+        const readingLevels = {
+            literal: '<strong class="text-indigo-900 block mb-1">Nivel Literal (Intención y premisas):</strong> Identifica el objetivo de Díaz (2024) de revisar los usos y tendencias globales de la IA en la investigación científica (Procesamiento de Lenguaje Natural y datos abiertos) mediante una revisión documental cualitativa estructurada en 5 pasos.',
+            inferencial: '<strong class="text-indigo-900 block mb-1">Nivel Inferencial (Desglose lógico):</strong> Deduce que el avance técnico de la IA en investigación solo es sostenible si viene acompañado de marcos regulatorios claros sobre privacidad, protección de datos y propiedad intelectual.',
+            critico: '<strong class="text-indigo-900 block mb-1">Nivel Crítico (Contrastación y postura propia):</strong> Evalúa la validez y relevancia del artículo; identifica como limitación que, al ser una revisión documental cualitativa general, no incluye métricas técnicas ni código, por lo que en Ingeniería en IA y Ciencia de Datos debe complementarse con literatura técnica especializada.'
+        };
+
+        function selectReadingLevel(level, clickedBtn) {
+            document.querySelectorAll('.level-btn').forEach(btn => {
+                btn.className = 'level-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-indigo-100 transition-colors';
+            });
+            clickedBtn.className = 'level-btn px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white transition-colors';
+            document.getElementById('reading-level-box').innerHTML = readingLevels[level];
+        }
+
+        function toggleHighlight(type) {
+            const bgClasses = {
+                tesis: 'bg-amber-200/80',
+                metodologia: 'bg-purple-200/80',
+                tecnica: 'bg-cyan-200/80',
+                etica: 'bg-emerald-200/80'
+            };
+            document.querySelectorAll(`.hl-${type}`).forEach(el => {
+                el.classList.toggle(bgClasses[type]);
+            });
+        }
+
+        /* =============================================================
+           5. CHECKLIST DE MONITOREO INTERACTIVO
+           ============================================================= */
+        function updateChecklist() {
+            const checks = document.querySelectorAll('.monitor-check');
+            const total = checks.length;
+            let checked = 0;
+            checks.forEach(c => { if (c.checked) checked++; });
+
+            const pct = Math.round((checked / total) * 100);
+            document.getElementById('checklist-progress').style.width = pct + '%';
+            document.getElementById('checklist-counter').textContent = `${checked} / ${total} completados`;
+
+            const feedback = document.getElementById('checklist-feedback');
+            if (checked === total) {
+                feedback.classList.remove('hidden');
+            } else {
+                feedback.classList.add('hidden');
+            }
+        }
+
+        /* =============================================================
+           6. BITÁCORA DE REFLEXIÓN PERSONAL (LOCALSTORAGE)
+           ============================================================= */
+        const REFLECTION_KEY = 'guia_autorregulacion_reflexion_v1';
+
+        function loadReflection() {
+            try {
+                const saved = localStorage.getItem(REFLECTION_KEY);
+                if (saved) {
+                    document.getElementById('reflection-input').value = saved;
+                }
+            } catch (e) {
+                // Ignorar si el navegador bloquea localStorage en modo restringido
+            }
+        }
+
+        function saveReflection() {
+            const text = document.getElementById('reflection-input').value.trim();
+            const status = document.getElementById('reflection-status');
+            try {
+                localStorage.setItem(REFLECTION_KEY, text);
+                status.textContent = text ? 'Nota guardada en tu navegador.' : 'Bitácora actualizada.';
+                status.classList.remove('opacity-0');
+                setTimeout(() => status.classList.add('opacity-0'), 2500);
+            } catch (e) {
+                status.textContent = 'No se pudo acceder al almacenamiento local.';
+                status.classList.remove('opacity-0');
+            }
+        }
+
+        function clearReflection() {
+            document.getElementById('reflection-input').value = '';
+            try {
+                localStorage.removeItem(REFLECTION_KEY);
+            } catch (e) {}
+            const status = document.getElementById('reflection-status');
+            status.textContent = 'Bitácora limpiada.';
+            status.classList.remove('opacity-0');
+            setTimeout(() => status.classList.add('opacity-0'), 2000);
+        }
+
+        /* =============================================================
+           7. QUIZ INTERACTIVO DE VERIFICACIÓN DE CONOCIMIENTOS
+           ============================================================= */
+        const quizQuestions = [
+            {
+                q: '1. Según el modelo cíclico de Zimmerman, ¿qué ocurre al finalizar la fase de autoevaluación?',
+                options: [
+                    'El proceso de aprendizaje concluye definitivamente sin cambios.',
+                    'Los aprendizajes y ajustes retroalimentan una nueva fase de planificación, creando un ciclo de mejora continua.',
+                    'Se elimina la necesidad de formular objetivos SMART en el futuro.'
+                ],
+                correct: 1,
+                feedbackCorrect: '¡Correcto! La autorreflexión cierra el ciclo y alimenta directamente la siguiente planificación para mejorar continuamente.',
+                feedbackWrong: 'Incorrecto. En el modelo de Zimmerman, la autoevaluación no es un punto final, sino un bucle de retroalimentación para la siguiente planificación.'
+            },
+            {
+                q: '2. ¿Cuál es la principal diferencia entre el nivel literal y el nivel crítico de lectura?',
+                options: [
+                    'El nivel literal identifica ideas explícitas del texto, mientras que el crítico evalúa la validez de los argumentos, detecta sesgos y contrasta la evidencia.',
+                    'El nivel literal solo aplica a textos digitales y el crítico únicamente a libros impresos.',
+                    'No existe diferencia; ambos consisten en memorizar definiciones del autor.'
+                ],
+                correct: 0,
+                feedbackCorrect: '¡Exacto! La lectura crítica trasciende la decodificación literal para valorar la solidez lógica y la pertinencia de la información.',
+                feedbackWrong: 'Incorrecto. El nivel literal recoge lo explícito, mientras que el nivel crítico exige evaluar argumentos, detectar sesgos y formular una postura fundamentada.'
+            },
+            {
+                q: '3. ¿Qué error convierte a la meta «Leer más sobre Inteligencia Artificial este mes» en un objetivo NO SMART?',
+                options: [
+                    'Tiene un plazo de tiempo definido (este mes).',
+                    'Está relacionada con la carrera de Inteligencia Artificial.',
+                    'Carece de especificidad y criterios medibles que permitan verificar objetivamente su cumplimiento.'
+                ],
+                correct: 2,
+                feedbackCorrect: '¡Muy bien! «Leer más» es ambiguo; un objetivo SMART requiere acciones específicas y métricas claras (ej. 2 artículos por semana).',
+                feedbackWrong: 'Incorrecto. Aunque menciona un plazo y un tema relevante, falla en los criterios S (Específico) y M (Medible).'
+            },
+            {
+                q: '4. ¿Qué caracteriza un uso crítico y responsable de la inteligencia artificial en entornos académicos?',
+                options: [
+                    'Copiar directamente las respuestas generadas por la IA sin revisarlas ni citarlas.',
+                    'Usar la IA como recurso de apoyo para borradores o estructura, contrastando siempre la información con fuentes confiables, corrigiendo errores y documentando las modificaciones propias.',
+                    'Evitar por completo cualquier herramienta digital durante el estudio universitario.'
+                ],
+                correct: 1,
+                feedbackCorrect: '¡Correcto! La IA es un recurso de apoyo al aprendizaje que nunca sustituye la comprensión, el análisis crítico ni la verificación con fuentes académicas.',
+                feedbackWrong: 'Incorrecto. El uso responsable implica aprovechar la IA como apoyo, contrastar sus aportes con fuentes confiables y transparentar los ajustes realizados.'
+            }
+        ];
+
+        let answeredState = {};
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+            answeredState = {};
+            updateQuizScore();
+
+            quizQuestions.forEach((item, qIdx) => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-2xl border border-slate-200 p-6 shadow-sm';
+                card.innerHTML = `
+                    <h3 class="font-bold text-slate-900 text-base mb-4">${item.q}</h3>
+                    <div class="space-y-2.5" id="q-options-${qIdx}">
+                        ${item.options.map((opt, oIdx) => `
+                            <button type="button" onclick="answerQuiz(${qIdx}, ${oIdx})" id="q-${qIdx}-opt-${oIdx}" class="w-full text-left p-3.5 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 text-sm text-slate-700 transition-all">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="q-feedback-${qIdx}" class="hidden mt-4 p-3.5 rounded-xl text-sm font-medium fade-in"></div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function answerQuiz(qIdx, oIdx) {
+            if (answeredState[qIdx] !== undefined) return; // Evitar doble respuesta
+
+            const item = quizQuestions[qIdx];
+            const isCorrect = oIdx === item.correct;
+            answeredState[qIdx] = isCorrect;
+
+            // Estilizar opciones
+            item.options.forEach((_, idx) => {
+                const btn = document.getElementById(`q-${qIdx}-opt-${idx}`);
+                btn.disabled = true;
+                btn.classList.remove('hover:border-indigo-400', 'hover:bg-indigo-50/40');
+                if (idx === item.correct) {
+                    btn.classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-900', 'font-semibold');
+                } else if (idx === oIdx && !isCorrect) {
+                    btn.classList.add('bg-rose-50', 'border-rose-400', 'text-rose-900');
+                } else {
+                    btn.classList.add('opacity-60');
+                }
+            });
+
+            // Mostrar retroalimentación
+            const fb = document.getElementById(`q-feedback-${qIdx}`);
+            fb.classList.remove('hidden');
+            if (isCorrect) {
+                fb.className = 'mt-4 p-3.5 rounded-xl text-sm font-medium bg-emerald-50 border border-emerald-200 text-emerald-900 fade-in';
+                fb.textContent = item.feedbackCorrect;
+            } else {
+                fb.className = 'mt-4 p-3.5 rounded-xl text-sm font-medium bg-rose-50 border border-rose-200 text-rose-900 fade-in';
+                fb.textContent = item.feedbackWrong;
+            }
+
+            updateQuizScore();
+        }
+
+        function updateQuizScore() {
+            const score = Object.values(answeredState).filter(Boolean).length;
+            document.getElementById('quiz-score-badge').textContent = `Puntaje: ${score} / ${quizQuestions.length}`;
+        }
+
+        function resetQuiz() {
+            renderQuiz();
+        }
+
+        // Inicialización al cargar la página
+        window.addEventListener('DOMContentLoaded', () => {
+            loadReflection();
+            renderQuiz();
+        });
+    </script>
+</body>
+</html>
